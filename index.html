@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marina Alcântara · Psicóloga (Terapia de Aceitação e Compromisso)</title>
+<meta name="description" content="Terapia de Aceitação e Compromisso (ACT) para quem convive com ansiedade e busca uma vida mais alinhada aos próprios valores. Atendimento online e presencial. Escuta calma, sem julgamento." />
+
+<!--
+  PERSONALIZE:
+  - Nome/CRP: "Marina Alcântara" e "CRP 06/XXXXX" (topo, Sobre, rodape).
+  - WhatsApp: numero 5519990000000 nos links (55 + DDD + numero).
+  - Fotos: dois <img> com placeholder (hero e Sobre), marcados "TROQUE A FOTO".
+  - Cores e fontes: bloco :root abaixo.
+  Nota etica (CFP): sem depoimentos de pacientes, sem promessa de resultado,
+  identificacao profissional presente e aviso de crise no rodape.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   TOKENS
+===================================================================== */
+:root{
+  --paper:#FBF7EF;        /* off-white quente */
+  --sand:#F3EBDB;         /* areia clara (faixas) */
+  --bege:#E6D9BE;
+  --sage:#9FB0A0;         /* verde salvia */
+  --sage-soft:#EDF0E8;    /* salvia lavada */
+  --moss:#55684F;         /* verde musgo */
+  --moss-deep:#3D4B39;
+  --terracotta:#C2765A;
+  --peach:#F1CDA9;
+  --peach-soft:#F8E7D4;
+  --coral:#DC7856;        /* acento / CTA */
+  --coral-deep:#C1633F;
+  --gold:#C6A05F;
+  --ink:#33372E;          /* texto */
+  --muted:#6E7263;        /* texto secundario */
+  --line:rgba(51,55,46,.12);
+
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Manrope', system-ui, -apple-system, sans-serif;
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* =====================================================================
+   RESET / BASE
+===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);font-weight:400;font-size:1.0625rem;line-height:1.72;
+  color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.08;letter-spacing:-.01em}
+::selection{background:rgba(194,118,90,.18)}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
+svg{display:block}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(22px,5vw,52px)}
+.section{position:relative;padding-block:clamp(5rem,10vw,8.5rem);overflow:hidden}
+section[id],header[id]{scroll-margin-top:88px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--terracotta);
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--terracotta);opacity:.6}
+
+.lead{font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.75;color:var(--muted)}
+.deco{position:absolute;pointer-events:none;z-index:0}
+.above{position:relative;z-index:1}
+
+/* =====================================================================
+   BOTOES / LINKS
+===================================================================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  font-weight:600;font-size:.92rem;letter-spacing:.01em;padding:.95rem 1.7rem;
+  border-radius:999px;transition:transform .3s var(--ease), background-color .3s, color .3s, box-shadow .3s;
+}
+.btn--primary{background:var(--coral);color:#fff;box-shadow:0 14px 30px -14px rgba(193,99,63,.7)}
+.btn--primary:hover{background:var(--coral-deep);transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(193,99,63,.75)}
+.btn--ghost{border:1px solid var(--line);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--moss);color:var(--moss);transform:translateY(-2px)}
+.btn--lg{padding:1.05rem 2.2rem;font-size:1rem}
+.btn svg{width:1.05em;height:1.05em}
+
+.link-arrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--terracotta);
+  border-bottom:1px solid transparent;padding-bottom:2px;transition:color .3s,border-color .3s}
+.link-arrow svg{width:1em;height:1em;transition:transform .3s var(--ease)}
+.link-arrow:hover{color:var(--coral-deep);border-color:rgba(194,118,90,.5)}
+.link-arrow:hover svg{transform:translateX(5px)}
+
+/* =====================================================================
+   REVEAL / FLOAT
+===================================================================== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes floaty2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(14px) rotate(6deg)}}
+.float{animation:floaty 9s ease-in-out infinite}
+.float--b{animation:floaty2 12s ease-in-out infinite}
+.float--slow{animation-duration:14s}
+
+/* =====================================================================
+   NAV
+===================================================================== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .4s, backdrop-filter .4s, box-shadow .4s, border-color .4s;border-bottom:1px solid transparent}
+.nav.is-solid{background:rgba(251,247,239,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand__mark{width:30px;height:30px;color:var(--terracotta);flex:none}
+.brand__name{font-family:var(--serif);font-size:1.32rem;color:var(--ink);line-height:1}
+.brand__name small{display:block;font-family:var(--sans);font-size:.54rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:3px;font-weight:600}
+.nav__menu{display:flex;align-items:center;gap:2.1rem}
+.nav__menu a{font-size:.86rem;font-weight:500;color:var(--ink);opacity:.82;transition:opacity .3s,color .3s}
+.nav__menu a:hover{opacity:1;color:var(--terracotta)}
+.nav__cta{display:inline-flex}
+.nav__burger,.nav__toggle{display:none}
+
+/* =====================================================================
+   HERO
+===================================================================== */
+.hero{position:relative;padding-top:clamp(7rem,14vh,10rem);padding-bottom:clamp(4rem,9vw,7rem);overflow:hidden}
+.hero::before{/* brilho radial suave */
+  content:"";position:absolute;top:-14%;right:-6%;width:60vw;height:60vw;z-index:0;
+  background:radial-gradient(circle at 50% 50%, rgba(241,205,169,.5), rgba(241,205,169,0) 62%);
+}
+.hero__grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero__title{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.02em}
+.hero__title em{font-style:italic;color:var(--terracotta)}
+.hero__lead{margin-top:1.6rem;max-width:34rem;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--muted);line-height:1.75}
+.hero__actions{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.9rem}
+.hero__note{margin-top:1.7rem;font-size:.82rem;letter-spacing:.02em;color:var(--muted)}
+.hero__note b{color:var(--moss);font-weight:600}
+
+.hero__media{position:relative;justify-self:center;width:100%;max-width:460px;aspect-ratio:4/5}
+.hero__photo{position:relative;z-index:2;width:100%;height:100%;overflow:hidden;
+  border-radius:58% 42% 47% 53% / 55% 50% 50% 45%;
+  box-shadow:0 40px 80px -40px rgba(61,75,57,.5);
+}
+.hero__photo img{width:100%;height:100%;object-fit:cover}
+.hero__blob{position:absolute;inset:-14% -12% -10% -14%;z-index:1}
+.hero__ring{position:absolute;z-index:3;width:120px;height:120px;right:-22px;top:8%}
+.hero__seed{position:absolute;z-index:3;width:54px;height:54px;left:-26px;bottom:16%;color:var(--terracotta)}
+.hero__dot{position:absolute;z-index:3;width:16px;height:16px;border-radius:50%;background:var(--coral);right:14%;bottom:-14px;box-shadow:0 8px 18px -6px rgba(220,120,86,.7)}
+
+/* =====================================================================
+   DORES
+===================================================================== */
+.pains{background:var(--sand)}
+.pains__head{max-width:40rem}
+.pains__head h2{margin-top:1rem;font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.pains__list{list-style:none;margin-top:clamp(2.5rem,5vw,3.6rem);display:grid;gap:0}
+.pains__item{display:grid;grid-template-columns:auto 1fr;gap:1.3rem;align-items:start;
+  padding:1.6rem 0;border-top:1px solid var(--line)}
+.pains__item:last-child{border-bottom:1px solid var(--line)}
+.pains__item span{width:30px;height:30px;color:var(--terracotta);flex:none;margin-top:.1rem}
+.pains__item p{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.4;color:var(--ink)}
+@media(min-width:760px){
+  .pains__list{grid-template-columns:1fr 1fr;column-gap:3.4rem}
+  .pains__item{border-top:1px solid var(--line)}
+}
+
+/* =====================================================================
+   O QUE E ACT
+===================================================================== */
+.act{background:var(--paper)}
+.act__grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(2.4rem,5vw,5rem);align-items:center}
+.act__art{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.act__text h2{margin-top:1rem;font-size:clamp(2rem,3.8vw,3rem)}
+.act__text p{margin-top:1.2rem;color:var(--muted)}
+.act__pillars{list-style:none;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.6rem}
+.act__pillars li{display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:.95rem;color:var(--ink)}
+.act__pillars svg{width:22px;height:22px;color:var(--moss);flex:none}
+
+/* =====================================================================
+   BENEFICIOS
+===================================================================== */
+.benefits{background:var(--sage-soft)}
+.benefits__head{max-width:40rem;margin-bottom:clamp(2.4rem,5vw,3.4rem)}
+.benefits__head h2{margin-top:1rem;font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.benefits__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:2rem 1.9rem;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);box-shadow:0 1px 0 rgba(255,255,255,.6)}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -28px rgba(61,75,57,.45)}
+.card__ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(159,176,160,.22);color:var(--moss);margin-bottom:1.2rem}
+.card__ic svg{width:24px;height:24px}
+.card h3{font-size:1.28rem;margin-bottom:.5rem}
+.card p{font-size:.95rem;color:var(--muted);line-height:1.6}
+
+/* =====================================================================
+   SOBRE
+===================================================================== */
+.about{background:var(--paper)}
+.about__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.4rem,5vw,5rem);align-items:center}
+.about__media{position:relative;justify-self:center;width:100%;max-width:420px;aspect-ratio:4/5}
+.about__photo{position:relative;z-index:2;width:100%;height:100%;overflow:hidden;
+  border-radius:47% 53% 43% 57% / 52% 46% 54% 48%;box-shadow:0 40px 74px -42px rgba(61,75,57,.5)}
+.about__photo img{width:100%;height:100%;object-fit:cover}
+.about__arch{position:absolute;inset:-10% -12% -6% -10%;z-index:1;color:var(--terracotta)}
+.about__leaf{position:absolute;z-index:3;width:70px;height:70px;right:-18px;top:-10px;color:var(--sage)}
+.about__text h2{font-size:clamp(2.1rem,4vw,3.1rem)}
+.about__role{margin-top:.5rem;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terracotta);font-weight:600}
+.about__text p{margin-top:1.2rem;color:var(--muted)}
+.about__text .link-arrow{margin-top:1.8rem}
+
+/* =====================================================================
+   COMO FUNCIONA
+===================================================================== */
+.how{background:var(--sand)}
+.how__head{max-width:38rem;margin-bottom:clamp(2.6rem,5vw,3.8rem)}
+.how__head h2{margin-top:1rem;font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.how__steps{list-style:none;position:relative;display:grid;gap:2.2rem}
+.how__thread{position:absolute;left:23px;top:10px;bottom:10px;z-index:0}
+.how__step{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start}
+.how__n{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.15rem;color:var(--terracotta);background:var(--paper);border:1px solid var(--line)}
+.how__step h3{font-size:1.3rem;margin-bottom:.35rem}
+.how__step p{color:var(--muted);font-size:.98rem;max-width:38rem}
+@media(min-width:820px){
+  .how__steps{grid-template-columns:repeat(3,1fr);gap:2.4rem}
+  .how__thread{left:0;right:0;top:24px;bottom:auto;height:60px;width:100%}
+  .how__step{grid-template-columns:1fr;gap:1rem}
+}
+
+/* =====================================================================
+   DIFERENCIAIS
+===================================================================== */
+.diff{background:var(--paper)}
+.diff__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.4rem,5vw,4.6rem);align-items:center}
+.diff__intro h2{margin-top:1rem;font-size:clamp(2rem,3.8vw,3rem)}
+.diff__intro p{margin-top:1.2rem;color:var(--muted)}
+.diff__list{list-style:none;display:grid;gap:1.1rem}
+.diff__list li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  padding:1.15rem 1.2rem;border:1px solid var(--line);border-radius:18px;background:var(--paper);
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+.diff__list li:hover{transform:translateX(4px);box-shadow:0 18px 34px -26px rgba(61,75,57,.4)}
+.diff__list svg{width:24px;height:24px;color:var(--moss);flex:none;margin-top:.15rem}
+.diff__list b{display:block;font-size:1.02rem;color:var(--ink)}
+.diff__list span{font-size:.92rem;color:var(--muted)}
+
+/* =====================================================================
+   REFLEXOES (no lugar de depoimentos)
+===================================================================== */
+.voices{background:var(--peach-soft)}
+.voices__head{max-width:40rem;margin-bottom:clamp(2.6rem,5vw,3.6rem)}
+.voices__head h2{margin-top:1rem;font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.voices__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.voice{position:relative;padding-top:2.4rem}
+.voice__q{position:absolute;top:-.2rem;left:0;font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--terracotta);opacity:.4}
+.voice p{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,2vw,1.5rem);line-height:1.42;color:var(--ink)}
+.voice small{display:block;margin-top:1rem;font-family:var(--sans);font-style:normal;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* =====================================================================
+   FAQ
+===================================================================== */
+.faq{background:var(--paper)}
+.faq__grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.2rem,5vw,4.4rem);align-items:start}
+.faq__head h2{margin-top:1rem;font-size:clamp(2rem,3.8vw,2.9rem)}
+.faq__head p{margin-top:1.1rem;color:var(--muted)}
+.faq__list{display:grid;gap:.2rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:1.35rem 2.4rem 1.35rem 0;position:relative;
+  font-family:var(--serif);font-size:1.18rem;color:var(--ink);transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--terracotta)}
+.faq summary::after{content:"";position:absolute;right:2px;top:50%;width:13px;height:13px;
+  border-right:1.6px solid var(--terracotta);border-bottom:1.6px solid var(--terracotta);
+  transform:translateY(-70%) rotate(45deg);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 2rem 1.5rem 0;color:var(--muted);font-size:.98rem;line-height:1.65}
+
+/* =====================================================================
+   CTA FINAL
+===================================================================== */
+.cta{background:linear-gradient(155deg,#4E5F49,#74886C);color:#F6F2E8;text-align:center;isolation:isolate}
+.cta__inner{max-width:44rem;margin-inline:auto;position:relative;z-index:2}
+.cta .eyebrow{color:var(--peach)}
+.cta .eyebrow::before{background:var(--peach)}
+.cta h2{color:#FBF7EF;font-size:clamp(2.2rem,4.6vw,3.5rem);margin-top:1rem}
+.cta p{margin-top:1.2rem;color:rgba(246,242,232,.8);font-size:1.08rem}
+.cta .btn{margin-top:2.2rem;background:var(--peach);color:#4A3421}
+.cta .btn:hover{background:#F6D9BC;color:#4A3421}
+.cta__note{margin-top:1.4rem;font-size:.82rem;color:rgba(246,242,232,.62)}
+
+/* =====================================================================
+   RODAPE
+===================================================================== */
+.footer{background:var(--moss-deep);color:rgba(246,242,232,.78);position:relative;overflow:hidden}
+.footer__grid{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:2.4rem;padding-block:clamp(3.4rem,6vw,4.6rem)}
+.footer__name{font-family:var(--serif);font-size:1.5rem;color:#F6F2E8}
+.footer__meta{margin-top:.4rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,242,232,.55)}
+.footer__p{margin-top:1rem;font-size:.9rem;line-height:1.6;color:rgba(246,242,232,.6);max-width:32ch}
+.footer h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:1rem;font-weight:700}
+.footer__links{list-style:none;display:grid;gap:.7rem}
+.footer__links a{font-size:.92rem;color:rgba(246,242,232,.72);transition:color .3s}
+.footer__links a:hover{color:#F6F2E8}
+.footer__wa{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:#F6F2E8}
+.footer__wa svg{width:1.05em;height:1.05em}
+.footer__crisis{margin-top:1.1rem;font-size:.78rem;line-height:1.55;color:rgba(246,242,232,.6);
+  border-top:1px solid rgba(246,242,232,.14);padding-top:1rem}
+.footer__crisis b{color:#F6F2E8;font-weight:600}
+.footer__base{position:relative;z-index:2;border-top:1px solid rgba(246,242,232,.14)}
+.footer__base .wrap{padding-block:1.3rem;font-size:.74rem;color:rgba(246,242,232,.5)}
+
+/* =====================================================================
+   RESPONSIVO
+===================================================================== */
+@media (max-width:940px){
+  .nav__menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:flex-start;gap:0;
+    background:rgba(251,247,239,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+    padding:.5rem clamp(22px,5vw,52px) 1.4rem;transform:translateY(-8px);opacity:0;pointer-events:none;
+    transition:transform .35s var(--ease),opacity .35s}
+  .nav__menu a{padding:.85rem 0;width:100%;font-size:1rem;border-bottom:1px solid var(--line)}
+  .nav__cta{margin-top:1rem}
+  .nav__toggle:checked ~ .nav__menu{transform:none;opacity:1;pointer-events:auto}
+  .nav__burger{display:flex;width:44px;height:44px;align-items:center;justify-content:center;color:var(--ink)}
+  .nav__burger svg{width:26px;height:26px}
+  .nav__burger .x{display:none}
+  .nav__toggle:checked ~ .nav__burger .menu{display:none}
+  .nav__toggle:checked ~ .nav__burger .x{display:block}
+}
+@media (max-width:860px){
+  .hero__grid,.act__grid,.about__grid,.diff__grid,.faq__grid{grid-template-columns:1fr}
+  .hero__media{order:-1;max-width:360px}
+  .act__grid .act__art{order:-1}
+  .about__media{max-width:360px}
+  .faq__head{margin-bottom:1rem}
+}
+@media (max-width:520px){
+  .act__pillars{grid-template-columns:1fr}
+  .hero__actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important;transition:none}
+  .float,.float--b,.float--slow{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#topo" class="brand" aria-label="Marina Alcântara, início">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M27 5c-11 0-18 6.6-18 16.2 0 1.3.1 2.6.4 3.8C19 24 27 15.5 27 5Z" fill="currentColor" opacity=".9"/><path d="M8 27C9.4 20 12.6 15 17 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand__name">Marina Alcântara<small>Psicóloga · ACT</small></span>
+    </a>
+    <input type="checkbox" id="navtog" class="nav__toggle" hidden aria-hidden="true">
+    <nav class="nav__menu" aria-label="Navegação principal">
+      <a href="#act">A abordagem</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#como">Como funciona</a>
+      <a href="#perguntas">Perguntas</a>
+      <a class="btn btn--primary nav__cta" href="#agendar">Agendar conversa</a>
+    </nav>
+    <label for="navtog" class="nav__burger" aria-label="Abrir menu">
+      <svg class="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+    </label>
+  </div>
+</header>
+
+<main>
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="topo">
+  <!-- fio do caminho (assinatura) -->
+  <svg class="deco" aria-hidden="true" style="top:12%;left:-4%;width:60%;height:auto;z-index:1" viewBox="0 0 600 320" fill="none">
+    <path d="M-20 240 C120 120 220 300 360 190 C470 105 540 150 620 60" stroke="#C2765A" stroke-width="1.4" stroke-linecap="round" opacity=".5" stroke-dasharray="2 9"/>
+  </svg>
+
+  <div class="wrap hero__grid">
+    <div class="hero__text reveal">
+      <span class="eyebrow">Terapia de Aceitação e Compromisso</span>
+      <h1 class="hero__title">Fazer as pazes com o que se sente, <em>e caminhar</em> na direção do que importa.</h1>
+      <p class="hero__lead">Quando a ansiedade aperta e a mente não desacelera, o caminho nem sempre é lutar mais. É aprender a se abrir para a experiência, com gentileza, e reencontrar aquilo que dá sentido aos seus dias.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#agendar">Agendar uma conversa</a>
+        <a class="btn btn--ghost" href="#act">Conhecer a abordagem</a>
+      </div>
+      <p class="hero__note"><b>Atendimento online e presencial</b> em Campinas · CRP 06/XXXXX</p>
+    </div>
+
+    <div class="hero__media reveal">
+      <!-- blob organico atras da foto -->
+      <svg class="hero__blob float--slow" aria-hidden="true" viewBox="0 0 520 560">
+        <defs>
+          <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#B7C4B2"/><stop offset="1" stop-color="#F1CDA9"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#hb)" opacity=".55" d="M403 66c58 44 96 121 92 197-4 76-49 151-116 191-67 39-155 42-219 4C96 419 55 337 60 258 66 179 118 105 187 66c69-38 158-44 216 0Z"/>
+      </svg>
+      <!-- foto (TROQUE A FOTO por foto real da psicologa) -->
+      <div class="hero__photo">
+        <img src="assets/img/sobre.webp" alt="Marina Alcântara, psicóloga clínica" width="820" height="1040" />
+      </div>
+      <!-- elementos flutuantes -->
+      <svg class="hero__ring float" aria-hidden="true" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="52" stroke="#C6A05F" stroke-width="1.4" stroke-dasharray="3 8" opacity=".8"/></svg>
+      <svg class="hero__seed float--b" aria-hidden="true" viewBox="0 0 54 54" fill="none"><path d="M46 8C22 8 8 22 8 46c17 1 38-13 38-38Z" fill="currentColor" opacity=".85"/></svg>
+      <span class="hero__dot float"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DORES ============================ -->
+<section class="section pains" id="dores">
+  <svg class="deco float--slow" aria-hidden="true" style="right:-6%;bottom:-10%;width:38vw;height:38vw;z-index:0" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#F1CDA9" opacity=".28"/></svg>
+  <div class="wrap above">
+    <div class="pains__head reveal">
+      <span class="eyebrow">Se isso ressoa em você</span>
+      <h2>Talvez você reconheça alguns destes dias.</h2>
+    </div>
+    <ul class="pains__list">
+      <li class="pains__item reveal">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M12 8v4l2.5 1.5" stroke-linecap="round"/></svg></span>
+        <p>Uma mente que não desliga, sempre alguns passos à frente, preocupada com o que ainda nem aconteceu.</p>
+      </li>
+      <li class="pains__item reveal">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h4l2 6 4-12 2 6h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p>A sensação de viver no automático, cumprindo tarefas, mas estranhamente distante de si.</p>
+      </li>
+      <li class="pains__item reveal">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12c3-5 15-5 18 0-3 5-15 5-18 0Z"/><circle cx="12" cy="12" r="2.4"/><path d="M4 20 20 4" stroke-linecap="round"/></svg></span>
+        <p>Evitar aquilo que dói e, sem perceber, acabar evitando também o que importa.</p>
+      </li>
+      <li class="pains__item reveal">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span>
+        <p>O cansaço de brigar com os próprios pensamentos e sentir que eles sempre levam a melhor.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ O QUE E ACT ============================ -->
+<section class="section act" id="act">
+  <svg class="deco" aria-hidden="true" style="left:0;top:8%;width:46vw;height:auto;z-index:0" viewBox="0 0 500 240" fill="none">
+    <path d="M-10 120 C120 40 180 200 320 130 C420 82 470 120 520 96" stroke="#9FB0A0" stroke-width="1.3" opacity=".5"/>
+    <path d="M-10 150 C120 78 180 230 320 160 C420 116 470 150 520 128" stroke="#9FB0A0" stroke-width="1.3" opacity=".3"/>
+  </svg>
+  <div class="wrap act__grid above">
+    <div class="act__art reveal">
+      <!-- ilustracao abstrata: presenca / circulos concentricos organicos -->
+      <svg viewBox="0 0 440 440" fill="none" aria-hidden="true">
+        <defs><radialGradient id="ag" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F1CDA9"/><stop offset="1" stop-color="#9FB0A0"/></radialGradient></defs>
+        <circle cx="220" cy="220" r="150" fill="url(#ag)" opacity=".5"/>
+        <circle cx="220" cy="220" r="112" stroke="#55684F" stroke-width="1.3" opacity=".5"/>
+        <circle cx="220" cy="220" r="74" stroke="#C2765A" stroke-width="1.3" opacity=".6"/>
+        <circle cx="220" cy="220" r="30" fill="#C2765A" opacity=".85"/>
+        <path d="M40 260c60-24 120-24 180 0" stroke="#55684F" stroke-width="1.2" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="act__text reveal">
+      <span class="eyebrow">O que é a ACT</span>
+      <h2>Não é sobre pensar positivo. É sobre viver com mais liberdade.</h2>
+      <p>A Terapia de Aceitação e Compromisso é uma abordagem baseada em evidências. Em vez de tentar eliminar pensamentos e emoções difíceis, ela ajuda você a abrir espaço para eles, para que deixem de comandar as suas escolhas.</p>
+      <p>No lugar do controle, a flexibilidade. No lugar da luta constante, a presença. E, a partir daí, passos concretos na direção daquilo que você valoriza.</p>
+      <ul class="act__pillars">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg> Aceitação</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/></svg> Presença</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8l7-5 7 5" stroke-linecap="round" stroke-linejoin="round"/></svg> Valores</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ação comprometida</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BENEFICIOS ============================ -->
+<section class="section benefits" id="beneficios">
+  <svg class="deco" aria-hidden="true" style="right:-8%;top:-6%;width:30vw;height:30vw;z-index:0" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#9FB0A0" opacity=".18"/></svg>
+  <div class="wrap above">
+    <div class="benefits__head reveal">
+      <span class="eyebrow">O que a abordagem oferece</span>
+      <h2>Um cuidado que devolve espaço, clareza e movimento.</h2>
+    </div>
+    <div class="benefits__grid">
+      <article class="card reveal">
+        <div class="card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div>
+        <h3>Menos luta interna</h3>
+        <p>Aprender a lidar com pensamentos e emoções difíceis sem ser dominado por eles.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/></svg></div>
+        <h3>Presença no agora</h3>
+        <p>Sair do piloto automático e voltar a habitar o momento presente com mais consciência.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8l7-5 7 5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Clareza de valores</h3>
+        <p>Reconhecer o que de fato importa para você e usar isso como bússola das suas decisões.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M7 4v3M17 4v3M5 11h14v9H5z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Ferramentas práticas</h3>
+        <p>Recursos que você leva para a vida, aplicáveis nos momentos em que mais precisa.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12c3-5 15-5 18 0-3 5-15 5-18 0Z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+        <h3>Ansiedade sob nova luz</h3>
+        <p>Uma relação diferente com a ansiedade, em que ela deixa de ditar o seu caminho.</p>
+      </article>
+      <article class="card reveal">
+        <div class="card__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Escolhas com propósito</h3>
+        <p>Passos concretos e possíveis rumo a uma vida mais coerente com quem você é.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SOBRE ============================ -->
+<section class="section about" id="sobre">
+  <div class="wrap about__grid above">
+    <div class="about__media reveal">
+      <svg class="about__arch" aria-hidden="true" viewBox="0 0 460 600" fill="none" data-parallax="0.3">
+        <path d="M40 600 V250 A190 190 0 0 1 420 250 V600" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+      </svg>
+      <div class="about__photo">
+        <!-- TROQUE A FOTO -->
+        <img src="/assets/img/banner.webp" />
+      </div>
+      <svg class="about__leaf float" aria-hidden="true" viewBox="0 0 70 70" fill="none"><path d="M60 10C30 10 12 26 12 56c0 1.5.1 3 .4 4.4C40 60 60 40 60 10Z" fill="currentColor" opacity=".8"/><path d="M16 58C18 44 26 33 40 26" stroke="#55684F" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="about__text reveal">
+      <span class="eyebrow">Quem caminha com você</span>
+      <h2>Marina Alcântara</h2>
+      <p class="about__role">Psicóloga clínica · CRP 06/XXXXX</p>
+      <p>Acompanho adultos que convivem com ansiedade, autocobrança e a sensação de estar distantes de si mesmos. Minha escuta é calma, sem pressa e sem julgamento, e começa sempre pela sua experiência, não por rótulos.</p>
+      <p>Escolhi a Terapia de Aceitação e Compromisso porque acredito que não precisamos vencer a nossa dor para viver bem. Precisamos aprender a carregá-la de um jeito mais leve, enquanto seguimos na direção do que nos importa.</p>
+      <a class="link-arrow" href="#agendar">Agendar uma conversa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMO FUNCIONA ============================ -->
+<section class="section how" id="como">
+  <div class="wrap above">
+    <div class="how__head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Um caminho simples para começar.</h2>
+    </div>
+    <ol class="how__steps">
+      <!-- fio do caminho conectando os passos (assinatura) -->
+      <svg class="how__thread" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none" fill="none"><path d="M10 30 C220 -6 320 66 500 30 C680 -6 780 66 990 30" stroke="#C2765A" stroke-width="1.4" stroke-dasharray="2 9" opacity=".55"/></svg>
+      <li class="how__step reveal">
+        <span class="how__n">01</span>
+        <div><h3>Primeiro contato</h3><p>Você me envia uma mensagem no WhatsApp e combinamos um horário. Sem formulários longos, sem compromisso.</p></div>
+      </li>
+      <li class="how__step reveal">
+        <span class="how__n">02</span>
+        <div><h3>Sessão inicial</h3><p>Um primeiro encontro para nos conhecermos e entender o que te traz, no seu ritmo. Online ou presencial.</p></div>
+      </li>
+      <li class="how__step reveal">
+        <span class="how__n">03</span>
+        <div><h3>O seu processo</h3><p>A partir daí seguimos juntas, sessão a sessão, com objetivos que fazem sentido para a sua vida.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ DIFERENCIAIS ============================ -->
+<section class="section diff" id="diferenciais">
+  <svg class="deco float--slow" aria-hidden="true" style="left:-10%;bottom:-14%;width:40vw;height:40vw;z-index:0" viewBox="0 0 400 400"><defs><radialGradient id="wc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C2765A" stop-opacity=".22"/><stop offset="1" stop-color="#C2765A" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="200" fill="url(#wc)"/></svg>
+  <div class="wrap diff__grid above">
+    <div class="diff__intro reveal">
+      <span class="eyebrow">Por que aqui</span>
+      <h2>Um acompanhamento com presença e cuidado.</h2>
+      <p>Detalhes que fazem diferença na sua experiência, do primeiro contato ao percurso ao longo das sessões.</p>
+    </div>
+    <ul class="diff__list">
+      <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Baseada em evidências</b><span>A ACT tem sólido respaldo científico, aplicada com sensibilidade ao seu caso.</span></div></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg><div><b>Escuta sem julgamento</b><span>Um espaço seguro para falar do que for preciso, no seu tempo.</span></div></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4" stroke-linecap="round"/></svg><div><b>Online e presencial</b><span>Atendimento em Campinas ou de onde você estiver, com a mesma qualidade.</span></div></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg><div><b>Sigilo e ética</b><span>Tudo o que você compartilha é protegido pelo sigilo profissional e pela LGPD.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ REFLEXOES (no lugar de depoimentos) ============================ -->
+<section class="section voices" id="reflexoes">
+  <svg class="deco" aria-hidden="true" style="right:-6%;top:6%;width:34vw;height:auto;z-index:0" viewBox="0 0 360 200" fill="none"><path d="M-10 100 C90 30 150 170 260 110 C330 72 350 96 370 84" stroke="#C2765A" stroke-width="1.2" opacity=".4"/></svg>
+  <div class="wrap above">
+    <div class="voices__head reveal">
+      <span class="eyebrow">O que costuma mudar</span>
+      <h2>Pequenos sinais de um caminho em movimento.</h2>
+      <p class="lead" style="margin-top:1rem">Não são promessas, e sim mudanças que costumam aparecer, aos poucos, ao longo do processo.</p>
+    </div>
+    <div class="voices__grid">
+      <figure class="voice reveal">
+        <span class="voice__q" aria-hidden="true">&ldquo;</span>
+        <p>Você percebe que é possível sentir medo e, ainda assim, dar o passo.</p>
+        <small>Coragem</small>
+      </figure>
+      <figure class="voice reveal">
+        <span class="voice__q" aria-hidden="true">&ldquo;</span>
+        <p>Os pensamentos difíceis continuam aparecendo, mas param de dar as ordens.</p>
+        <small>Flexibilidade</small>
+      </figure>
+      <figure class="voice reveal">
+        <span class="voice__q" aria-hidden="true">&ldquo;</span>
+        <p>Aos poucos, as suas escolhas voltam a se parecer com você.</p>
+        <small>Valores</small>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="section faq" id="perguntas">
+  <div class="wrap faq__grid above">
+    <div class="faq__head reveal">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Antes da primeira conversa.</h2>
+      <p>Se ficar qualquer outra dúvida, é só me chamar. Respondo com calma.</p>
+    </div>
+    <div class="faq__list reveal">
+      <details>
+        <summary>Preciso estar em crise para começar?</summary>
+        <p>Não. A terapia é um espaço tanto para momentos difíceis quanto para quem deseja se entender melhor e viver de forma mais alinhada aos próprios valores.</p>
+      </details>
+      <details>
+        <summary>Você atende online?</summary>
+        <p>Sim. Atendo online, por vídeo, e presencialmente em Campinas. Você escolhe o formato que fizer mais sentido para a sua rotina.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo dura o processo?</summary>
+        <p>Cada pessoa tem o seu ritmo. Conversamos sobre isso ao longo do caminho, e o processo é sempre conduzido de acordo com os seus objetivos, sem prazos impostos.</p>
+      </details>
+      <details>
+        <summary>A ACT ajuda com ansiedade?</summary>
+        <p>A ACT é uma abordagem baseada em evidências, bastante utilizada com pessoas que convivem com ansiedade. Em vez de tentar eliminar o desconforto, ela ensina novas formas de se relacionar com ele.</p>
+      </details>
+      <details>
+        <summary>Como marco a primeira conversa?</summary>
+        <p>Basta enviar uma mensagem no WhatsApp. A partir dela, combinamos um horário para a sessão inicial, sem compromisso.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA FINAL ============================ -->
+<section class="section cta" id="agendar">
+  <svg class="deco float--slow" aria-hidden="true" style="left:-8%;top:-20%;width:44vw;height:44vw;z-index:0" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#F1CDA9" opacity=".14"/></svg>
+  <svg class="deco" aria-hidden="true" style="right:-4%;bottom:-6%;width:40%;height:auto;z-index:0" viewBox="0 0 400 200" fill="none"><path d="M-10 120 C90 40 150 190 260 120 C340 70 380 100 410 84" stroke="#F1CDA9" stroke-width="1.3" opacity=".4" stroke-dasharray="2 9"/></svg>
+  <div class="wrap cta__inner reveal">
+    <span class="eyebrow">Quando você quiser</span>
+    <h2>Dar o primeiro passo pode ser só uma conversa.</h2>
+    <p>Sem pressa e sem cobrança. Se você chegou até aqui, talvez uma parte de você já esteja pronta para começar.</p>
+    <a class="btn btn--lg" href="https://wa.me/5519990000000?text=Ola%2C%20Marina%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20conversa." target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.02c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.32a8.16 8.16 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24Z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+    <p class="cta__note">Atendimento online e presencial · resposta no seu tempo.</p>
+  </div>
+</section>
+</main>
+
+<!-- ============================ RODAPE ============================ -->
+<footer class="footer">
+  <svg class="deco" aria-hidden="true" style="left:0;bottom:0;width:100%;height:auto;z-index:0;opacity:.5" viewBox="0 0 1200 200" preserveAspectRatio="none" fill="none">
+    <path d="M0 160 C200 120 300 190 500 150 C700 110 800 180 1000 150 C1100 135 1160 155 1200 150" stroke="#F6F2E8" stroke-width="1" opacity=".12"/>
+    <path d="M0 185 C200 150 300 210 500 175 C700 140 800 205 1000 178 C1100 165 1160 182 1200 178" stroke="#F6F2E8" stroke-width="1" opacity=".08"/>
+  </svg>
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__name">Marina Alcântara</p>
+      <p class="footer__meta">Psicóloga clínica · CRP 06/XXXXX</p>
+      <p class="footer__p">Terapia de Aceitação e Compromisso para uma vida mais presente e alinhada aos seus valores. Atendimento online e presencial em Campinas, SP.</p>
+    </div>
+    <div>
+      <h4>Navegar</h4>
+      <ul class="footer__links">
+        <li><a href="#act">A abordagem</a></li>
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#como">Como funciona</a></li>
+        <li><a href="#perguntas">Perguntas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Vamos conversar</h4>
+      <a class="footer__wa" href="https://wa.me/5519990000000?text=Ola%2C%20Marina%21%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20conversa." target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.02c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.32a8.16 8.16 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <p class="footer__crisis"><b>Este site não oferece atendimento de urgência.</b> Em caso de crise, ligue para o CVV (188) ou, em emergência, para o SAMU (192).</p>
+    </div>
+  </div>
+  <div class="footer__base"><div class="wrap">© <span id="yr"></span> Marina Alcântara · Psicóloga Clínica · CRP 06/XXXXX</div></div>
+</footer>
+
+<!-- ============================ JS (leve, sem dependencias) ============================ -->
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reveal ao rolar */
+  var els = document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.14, rootMargin:'0px 0px -40px 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  /* Nav: estado solido ao rolar */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('is-solid', window.scrollY > 40); }
+  onScroll();
+  addEventListener('scroll', onScroll, { passive:true });
+
+  /* Fecha o menu mobile ao clicar num link */
+  var tog = document.getElementById('navtog');
+  document.querySelectorAll('.nav__menu a').forEach(function(a){
+    a.addEventListener('click', function(){ if(tog) tog.checked = false; });
+  });
+
+  /* Parallax discreto (desktop, sem movimento reduzido) */
+  if(!reduced && matchMedia('(min-width:900px)').matches){
+    var px = document.querySelectorAll('[data-parallax]');
+    var raf = null;
+    addEventListener('scroll', function(){
+      if(raf) return;
+      raf = requestAnimationFrame(function(){
+        var y = window.scrollY;
+        px.forEach(function(el){
+          var s = parseFloat(el.getAttribute('data-parallax')) || .3;
+          el.style.transform = 'translate3d(0,' + (y * s * -0.03) + 'px,0)';
+        });
+        raf = null;
+      });
+    }, { passive:true });
+  }
+
+  /* Ano no rodape */
+  var yr = document.getElementById('yr'); if(yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
